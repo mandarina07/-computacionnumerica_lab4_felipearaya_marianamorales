@@ -25,6 +25,31 @@ def trapecio(x, y, h):
     return volumenes, total
 
 
+# 3. Regla de Simpson 1/3
+def simpson_13(x, y, h):
+    volumenes = []
+    for i in range(0, len(x) - 1, 2):
+        volumen = (h / 3) * (
+            y[i] + 4 * y[i + 1] + y[i + 2]
+        )
+        volumenes.append(volumen)
+    total = sum(volumenes)
+    return volumenes, total
+
+
+# 4. Regla de Simpson 3/8
+def simpson_38(x, y, h):
+    volumenes = []
+    for i in range(0, len(x) - 1, 3):
+        volumen = (3 * h / 8) * (
+            y[i] + 3 * y[i + 1]
+            + 3 * y[i + 2] + y[i + 3]
+        )
+        volumenes.append(volumen)
+    total = sum(volumenes)
+    return volumenes, total
+
+
 # Programa principal
 if __name__ == "__main__":
     datos = leer_datos()
@@ -40,3 +65,25 @@ if __name__ == "__main__":
             f"{volumenes[i] / 1e6:.4f} Mm3"
         )
     print(f"\nVolumen total: {total / 1e6:.4f} Mm3")
+    # P4.2 - Regla de Simpson 1/3
+    print("\nP4.2 - REGLA DE SIMPSON 1/3\n")
+    volumenes_s13, total_s13 = simpson_13(x, y, h)
+    for i in range(len(volumenes_s13)):
+        inicio = x[2 * i]
+        fin = x[2 * i + 2]
+        print(
+            f"[{inicio}, {fin}]: "
+            f"{volumenes_s13[i] / 1e6:.4f} Mm3"
+        )
+    print(f"\nVolumen total: {total_s13 / 1e6:.4f} Mm3")
+    # P4.3 - Regla de Simpson 3/8
+    print("\nP4.3 - REGLA DE SIMPSON 3/8\n")
+    volumenes_s38, total_s38 = simpson_38(x, y, h)
+    for i in range(len(volumenes_s38)):
+        inicio = x[3 * i]
+        fin = x[3 * i + 3]
+        print(
+            f"[{inicio}, {fin}]: "
+            f"{volumenes_s38[i] / 1e6:.4f} Mm3"
+        )
+    print(f"\nVolumen total: {total_s38 / 1e6:.4f} Mm3")
