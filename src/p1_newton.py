@@ -1,6 +1,7 @@
 
 import csv
 from pathlib import Path
+import matplotlib.pyplot as plt
 
 
 # 1. Lectura de datos
@@ -109,6 +110,78 @@ def calcular_errores(real, estimado):
     return error_real, error_absoluto, error_relativo, error_porcentual
 
 
+# 10. Verificacion de la interpolacion
+def verificar_interpolacion(x, y, tabla):
+    print("\nVERIFICACION DE LOS NODOS")
+    for i in range(len(x)):
+        progresivo = newton_progresivo(x, tabla, x[i])
+        regresivo = newton_regresivo(x, tabla, x[i])
+        error_p = abs(y[i] - progresivo)
+        error_r = abs(y[i] - regresivo)
+        print(f"Nodo {x[i]}: Error P = {error_p:.4f}, Error R = {error_r:.4f}")
+        if error_p > 1e-10 or error_r > 1e-10:
+            raise ValueError("Error en la interpolacion")
+    print("Verificacion correcta.")
+
+
+# 11. Guardar tabla de diferencias divididas
+def guardar_tabla(x, tabla, ruta):
+    n = len(x)
+    with open(ruta, "w", newline="", encoding="utf-8") as archivo:
+        escritor = csv.writer(archivo)
+        encabezado = ["t_h"]
+        for j in range(n):
+            encabezado.append(f"Orden_{j}")
+        escritor.writerow(encabezado)
+        for i in range(n):
+            fila = [x[i]]
+            for j in range(n):
+                if j < n - i:
+                    fila.append(f"{tabla[i][j]:.4f}")
+                else:
+                    fila.append("")
+            escritor.writerow(fila)
+
+
+# 12. Guardar resultados
+def guardar_resultados(ruta, resultados):
+    with open(ruta, "w", newline="", encoding="utf-8") as archivo:
+        escritor = csv.writer(archivo)
+        escritor.writerow(["Resultado", "Valor", "Unidad"])
+        for nombre, valor, unidad in resultados:
+            escritor.writerow([nombre, f"{valor:.4f}", unidad])
+            
+            
+# 13. Grafico de interpolacion
+def generar_grafico(x, y, tabla, t, estimacion, real, ruta):
+    tiempos = [
+        x[0] + (x[-1] - x[0]) * i / 200
+        for i in range(201)
+    ]
+    precipitaciones = [
+        newton_regresivo(x, tabla, tiempo)
+        for tiempo in tiempos
+    ]
+    plt.figure(figsize=(9, 5))
+    plt.plot(tiempos, precipitaciones,
+             label="Polinomio de Newton grado 4")
+    plt.scatter(x, y, color="blue",
+                label="Nodos originales")
+    plt.scatter(t, estimacion, color="orange",
+                label="Dato estimado", zorder=3)
+    plt.scatter(t, real, color="red",
+                label="Dato real", zorder=3)
+    plt.axvline(t, linestyle="--", color="gray")
+    plt.title("Interpolacion de Newton - Lluvia en Talca")
+    plt.xlabel("Tiempo (h)")
+    plt.ylabel("Precipitacion acumulada (mm)")
+    plt.grid(alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(ruta, dpi=200)
+    plt.close()
+            
+            
 # Programa principal
 if __name__ == "__main__":
     datos = leer_datos()
@@ -186,3 +259,42 @@ if __name__ == "__main__":
         print("El polinomio subestima la precipitacion.")
     else:
         print("El polinomio coincide con el valor real.")
+        
+    verificar_interpolacion(x, y, tabla)
+    # Crear carpeta de resultados
+    carpeta = Path(__file__).resolve().parent.parent / "results" / "p1"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    # Guardar tablas
+    guardar_tabla(
+        x, tabla,
+        carpeta / "diferencias_orden4.csv"
+    )
+    guardar_tabla(
+        x_error, tabla_error,
+        carpeta / "diferencias_orden5.csv"
+    )
+    # Guardar resultados principales
+    resultados = [
+        ("Newton progresivo", progresivo, "mm"),
+        ("Newton regresivo", regresivo, "mm"),
+        ("Precipitacion estimada", estimacion, "mm"),
+        ("Precipitacion real", valor_real, "mm"),
+        ("Estimacion grado 5", estimacion_grado5, "mm"),
+        ("Error estimado", error_estimado, "mm"),
+        ("Error real", error_real, "mm"),
+        ("Error absoluto", error_absoluto, "mm"),
+        ("Error relativo", error_relativo, "adimensional"),
+        ("Error porcentual", error_porcentual, "%"),
+        ("Diferencia de magnitud", diferencia_magnitud, "mm")
+    ]
+    guardar_resultados(
+        carpeta / "resultados.csv",
+        resultados
+    )
+    # Generar grafico
+    generar_grafico(
+        x, y, tabla, t, estimacion, valor_real,
+        carpeta / "interpolacion_newton.png"
+    )
+    print("\nArchivos de resultados generados correctamente.")
+
