@@ -1,4 +1,3 @@
-
 import csv
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -45,8 +44,8 @@ def mostrar_tabla(x, tabla):
         for j in range(n - i):
             print(f"{tabla[i][j]:12.4f}", end="")
         print()
-        
-          
+
+
 # 4. Newton progresivo
 def newton_progresivo(x, tabla, t):
     n = len(x)
@@ -150,8 +149,8 @@ def guardar_resultados(ruta, resultados):
         escritor.writerow(["Resultado", "Valor", "Unidad"])
         for nombre, valor, unidad in resultados:
             escritor.writerow([nombre, f"{valor:.4f}", unidad])
-            
-            
+
+
 # 13. Grafico de interpolacion
 def generar_grafico(x, y, tabla, t, estimacion, real, ruta):
     tiempos = [
@@ -163,8 +162,7 @@ def generar_grafico(x, y, tabla, t, estimacion, real, ruta):
         for tiempo in tiempos
     ]
     plt.figure(figsize=(9, 5))
-    plt.plot(tiempos, precipitaciones,
-             label="Polinomio de Newton grado 4")
+    plt.plot(tiempos, precipitaciones, label="Polinomio de Newton grado 4")
     plt.scatter(x, y, color="blue",
                 label="Nodos originales")
     plt.scatter(t, estimacion, color="orange",
@@ -180,8 +178,8 @@ def generar_grafico(x, y, tabla, t, estimacion, real, ruta):
     plt.tight_layout()
     plt.savefig(ruta, dpi=200)
     plt.close()
-            
-            
+
+
 # Programa principal
 if __name__ == "__main__":
     datos = leer_datos()
@@ -210,7 +208,7 @@ if __name__ == "__main__":
     else:
         estimacion = regresivo
     print(f"\nPrecipitacion estimada P(48): {estimacion:.4f} mm")
-    
+
     # P1.3 - Estimacion del error
     print("\nP1.3 - ESTIMACION DEL ERROR")
     x_error = x + [57]
@@ -227,8 +225,8 @@ if __name__ == "__main__":
     print(f"Polinomio grado 4: {estimacion:.4f} mm")
     print(f"Polinomio grado 5: {estimacion_grado5:.4f} mm")
     print(f"Diferencia: {diferencia:+.4f} mm")
-    
-    
+
+
     # P1.4 - Calculo del error real
     print("\nP1.4 - CALCULO DEL ERROR REAL")
     valor_real = leer_dato_real(t)
@@ -259,7 +257,7 @@ if __name__ == "__main__":
         print("El polinomio subestima la precipitacion.")
     else:
         print("El polinomio coincide con el valor real.")
-        
+
     verificar_interpolacion(x, y, tabla)
     # Crear carpeta de resultados
     carpeta = Path(__file__).resolve().parent.parent / "results" / "p1"
