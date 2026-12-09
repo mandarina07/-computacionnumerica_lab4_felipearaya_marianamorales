@@ -1,0 +1,13 @@
+Resultado,Valor,Unidad
+Mayor intensidad,4.500000,mm/h
+Instante mayor intensidad,78.000000,horas
+"Derivada P'(78), h=1",3.600000,mm/h
+"Derivada P'(78), h=3",4.500000,mm/h
+Volumen de agua,1044000.000000,m3/h
+Q'(1),2204.390000,(m3/s)/dia
+Q'(2),884.225000,(m3/s)/dia
+Q'(3),-975.470000,(m3/s)/dia
+Q'(4),-1398.245000,(m3/s)/dia
+Q'(5),-775.150000,(m3/s)/dia
+Q'(6),-377.935000,(m3/s)/dia
+Q'(7),-261.360000,(m3/s)/dia

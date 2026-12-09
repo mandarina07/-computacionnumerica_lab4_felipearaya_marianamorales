@@ -295,4 +295,3 @@ if __name__ == "__main__":
         carpeta / "interpolacion_newton.png"
     )
     print("\nArchivos de resultados generados correctamente.")
-
