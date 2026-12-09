@@ -284,9 +284,6 @@ if __name__ == "__main__":
     guardar_resultados(carpeta / "resultados.csv", resultados)
 
     # Generar grafico
-    generar_grafico(
-        x, y, coef3, coef2, peak3, peak2,
-        carpeta / "comparacion_peaks.png"
-    )
+    generar_grafico(x, y, coef3, coef2, peak3, peak2, carpeta / "comparacion_peaks.png")
 
     print("\nArchivos de resultados generados correctamente.")

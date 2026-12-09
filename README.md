@@ -9,7 +9,7 @@ El objetivo es analizar los datos haciendo uso de métodos numéricos de interpo
 
 Se trabajará sobre datos obtenidos de fuentes oficiales:
 
-* El archivo [data/lluvia_talca.csv](data/lluvia_talca.csv) contiene 33 registros que muestran la cantidad de agua registrada cada 3 horas durante 4 días a partir del 22 de junio a las 00:00, con t siendo las horas transcurridas y P(t) la lluvia acumulada en mm. El sensor falló el 24-6 a las 00:00, por lo que no hay un registro para el instante t = 48.
+* El archivo [data\lluvia_talca.csv](data\lluvia_talca.csv) contiene 33 registros que muestran la cantidad de agua registrada cada 3 horas durante 4 días a partir del 22 de junio a las 00:00, con t siendo las horas transcurridas y P(t) la lluvia acumulada en mm. El sensor falló el 24-6 a las 00:00, por lo que no hay un registro para el instante t = 48.
 
 * El archivo [data\caudal_maule.csv](data\caudal_maule.csv) contiene 31 registros que muestran el caudal de lluvia medio del río Maule en cada día desde el 15 de junio al 15 de julio, con t siendo los días transcurridos (el temporal empezando el 22 de junio (t = 0)) y Q(t) siendo el caudal medio de cada día en m^3/s.
 
@@ -30,7 +30,7 @@ Se trabajará sobre datos obtenidos de fuentes oficiales:
 ## Estructura de carpetas del repositorio
 La estructura de las carpetas se encuentra de la siguiente forma:
 
--computacionnumerica_lab4_felipearaya_marianamorales/\
+computacionnumerica_lab4_felipearaya_marianamorales/\
 ├── data/\
 │ ├── lluvia_talca.csv\
 │ └── caudal_maule.csv\
