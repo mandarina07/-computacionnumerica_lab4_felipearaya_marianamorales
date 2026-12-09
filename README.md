@@ -30,7 +30,7 @@ Se trabajará sobre datos obtenidos de fuentes oficiales:
 ## Estructura de carpetas del repositorio
 La estructura de las carpetas se encuentra de la siguiente forma:
 
--computacionnumerica_lab4_felipearaya_marianamorales/\
+computacionnumerica_lab4_felipearaya_marianamorales/\
 ├── data/\
 │ ├── lluvia_talca.csv\
 │ └── caudal_maule.csv\
