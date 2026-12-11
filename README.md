@@ -20,7 +20,11 @@ Se trabajará sobre datos obtenidos de fuentes oficiales:
 * numpy 1.26.4
 * mpmath 1.4.1
 
-**Instalar haciendo uso del comando:** pip install -r requirements.txt
+**Instalar haciendo uso del comando:**
+
+```bash
+pip install -r requirements.txt
+```
 
 ### Comandos de ejecución
 
