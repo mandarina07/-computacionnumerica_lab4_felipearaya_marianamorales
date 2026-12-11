@@ -10,7 +10,7 @@ $f[x_i,\ldots,x_{i+j}]=\frac{f[x_{i+1},\ldots,x_{i+j}]-f[x_i,\ldots,x_{i+j-1}]}{
 
 Ejemplos por orden (sin redondear los coeficientes internamente):
 
-$\begin{aligned} f[39,42]&=(77.1-74.4)/3=0.9000\\ f[39,42,45]&=(13/30-9/10)/6\approx-0.0778\\ f[39,42,45,51]&=(8/45+7/90)/12\approx0.0213\\ f[39,42,45,51,54]&=(-47/3240-23/1080)/15\approx-0.0024 \end{aligned}$
+$f[39,42]=(77.1-74.4)/3=0.9000\\ f[39,42,45]=(13/30-9/10)/6\approx-0.0778\\ f[39,42,45,51]=(8/45+7/90)/12\approx0.0213\\ f[39,42,45,51,54]=(-47/3240-23/1080)/15\approx-0.0024$
 
 
 | t(h) | Orden 0 (mm) | Orden 1 | Orden 2 | Orden 3 | Orden 4 |
