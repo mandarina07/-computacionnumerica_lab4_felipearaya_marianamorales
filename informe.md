@@ -6,7 +6,7 @@
 
 Se utilizan los nodos $S={39,42,45,51,54}$, no equiespaciados. La fórmula es:
 
-$f[x_i,\ldots,x_{i+j}]=\frac{f[x_{i+1},\ldots,x_{i+j}]-f[x_i,\ldots,x_{i+j-1}]}{x_{i+j}-x_i}$
+$$f[x_i,\ldots,x_{i+j}]=\frac{f[x_{i+1},\ldots,x_{i+j}]-f[x_i,\ldots,x_{i+j-1}]}{x_{i+j}-x_i}$$
 
 Ejemplos por orden (sin redondear los coeficientes internamente):
 
@@ -72,7 +72,7 @@ El error estimado (+0,5000 mm) y el real (-0,5100 mm) tienen signos opuestos y s
 
 Verificación: el script src/p1_newton.py permite contrastar ambas formas de Newton, comprobar los nodos originales y reproducir las tablas y el gráfico de results/p1/interpolacion_newton.png.
 
-
+![interpolacion_newton.png](results\p1\interpolacion_newton.png)
 
 
 ## Pregunta 2 — ¿Cuándo y cuánto fue el peak de la crecida? (Vandermonde y Lagrange)
@@ -81,7 +81,7 @@ Se busca construir un polinomio cúbico de la forma:
 
 $P_3(t)=a_3t^3+a_2t^2+a_1t+a_0$
 
-Se utilizan los nodos $S={0,1,2,3}$, cuyos valores asociados de caudal son $ 1072,99; 3442,50; 5481,77; 5210,95$. Resultando en sistma:
+Se utilizan los nodos $S=\{0,1,2,3\}$, cuyos valores asociados de caudal son $ \{1072,99; 3442,50; 5481,77; 5210,95\}$. Resultando en sistma:
 
 ```math
 \begin{aligned}
@@ -243,29 +243,92 @@ Peak grado 2: $5650,9958\ m^3/s$\
 Diferencia de caudal: $113,3027\ m^3/s$\
 Diferencia de tiempo: $1,42\ horas$
 
+
+
 **TIPO DE CÁLCULO**\
 Grado 3: Interpolación (intervalo [0, 3]).\
 Grado 2: Interpolación (intervalo [1, 3]).\
 En ambos casos el peak observado se encuentra dentro del intervalo de datos analizados, haciendo el cálculo una interpolación.
+
+Estos resultados pueden observarse claramente en el gráfico [comparacion_peaks.png](results\p2\comparacion_peaks.png):
+![comparacion_peaks.png](results\p2\comparacion_peaks.png)
 
 
 ## Pregunta 3 — Tasas de variación (Diferenciación numérica)
 ### 3.1 Tabla P′(t) con fórmula de 3 puntos central y h = 3h
 
 
+Para aproximar la intensidad de lluvia $i(t)=P'(t)$, se utiliza la fórmula de diferencias centrales de tres puntos:
+$$P'(t)\approx\frac{P(t+h)-P(t-h)}{2h}$$
 
-### 3.2 P′(78) con h = h y dato adicional
+Se utiliza $h=3$ horas y se evalúa en los tiempos $t=\{6,18,30,54,78\}$.
 
+Ejemplo con $t=6$:
+$$P'(6)\approx\frac{P(6+3)-P(6-3)}{2(3)}=\frac{P(9)-P(3)}{6}$$
+
+Reemplazando con los valores en asociados de lluvia:
+$$P'(6)\approx\frac{23,6-1,4}{6}=3,7$$
+
+Repitiendo el procedimiento con el resto de tiempos obtenemos:
+
+| Tiempo t [h] | 6 | 18 | 30 | 54 | 78 |
+| --- | --- | --- | --- | --- | --- |
+| Derivada P'(t) [mm/h] | 3,700000 | 2,716667 | 2,483333 | 1,933333 |  4,500000 |
+
+**MAYOR INTENSIDAD**\
+Instante: t = 78 horas\
+Fecha: 25-06-2023 06:00\
+Intensidad maxima: 4.500000 mm/h
+
+### 3.2 P′(78) con h = 1 y dato adicional
+De la misma forma, se deriva $P′(78)$, con $h = 1$ y $h = 3$
+
+$$P'(78)_{h=1}\approx\frac{P(78+1)-P(78-1)}{2(1)}=\frac{P(79)-P(77)}{2}=\frac{148,7-141,5}{2}\\
+P'(78)_{h=3}\approx\frac{P(78+3)-P(78-3)}{2(3)}=\frac{P(81)-P(75)}{6}=\frac{149,7-122,7}{6}$$
+
+Finalmente obtenemos:\
+Derivada con $h = 3: 4.5\ mm/h$\
+Derivada con $h = 1: 3.6\ mm/h$\
+Diferencia: $0.9\ mm/h$
+
+El paso $h=1$ utiliza datos más cercanos al instante evaluado y representa mejor la variacion local que $h=3$.
 
 
 ### 3.3 Mayor intensidad de inciso 1 en m³ de agua / hora
 
+Tomando encuentra que 1 mm de agua sobre 1 km² equivale a 1000 m³:
+$$volumen = intensidad \cdot area_{km^2} \cdot 1000$$
+
+Con la intensidad máxima obtenida en inciso 1 de $4.5\ mm/h$ y el área de Talca de $232.00\ km^2$:
+$$volumen = 4.5\ mm/h \cdot 232.00\ km^2 \cdot 1000$$
+
+Obtenemos que el volumen de agua que cayó por hora sobre toda la comuna de Talca es $1044000\ m^3/h$
 
 
 ### 3.4 Tabla Q′(t) con fórmula central (h = 1 día)
+Siguiendo el mismo procedimiento que en la pregunta anterior, usamos la fórmula de 3 puntos central para obtener $Q'(t)$:
+$$Q'(t)\approx\frac{Q(t+h)-Q(t-h)}{2h}$$
 
+Se utiliza $h=1$ día y se evalúa en los tiempos $t=\{1,2,3,4,5,6,7\}$.
 
+Ejemplo con $t=1$:
+$$Q'(1)\approx\frac{Q(1+1)-Q(1-1)}{2(1)}=\frac{Q(2)-Q(0)}{2}$$
 
+Reemplazando con los valores en asociados de caudal:
+$$Q'(1)\approx\frac{5481,77-1072,99}{2}=2204.39$$
+
+Repitiendo el procedimiento con el resto de tiempos obtenemos:
+
+| Tiempo t [días]  | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Derivada Q′(t) [(m³/s)/día] | 2204,39 | 884,225 | -975,47 | -1398,245 | -775,15 | -377,9350 | -261,36 |
+
+![variacion_caudal.png](results\p3\variacion_caudal.png)
+
+Dentro del intervalo analizado, se observa una mayor subida el **23-06-2023  con 2204,39 (m³/s)/dia**. Mientras que la mayor bajada ocurre el **26-06-2023 con -1398.245 (m³/s)/dia**
+
+**CAMBIOS DE SIGNO DE Q'(t)**\
+Q'(t) cambia de signo entre 24-06-2023 y 25-06-2023, lo cual indica que el caudal pasa de aumentar a disminuir. Esto coincide con el peak estimado mediante interpolacion en P2, donde se estimó el caudal máximo el 24-06-2023 a las 09:11 con un caudal de $5650,9958\ m^3/s$.
 
 
 ## Pregunta 4 — ¿Cuántos metros cúbicos evacuó el Maule? (Integración de NewtonCotes por tramos)
