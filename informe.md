@@ -77,8 +77,23 @@ Verificación: el script src/p1_newton.py permite contrastar ambas formas de New
 
 ## Pregunta 2 — ¿Cuándo y cuánto fue el peak de la crecida? (Vandermonde y Lagrange)
 ### 2.1 Sistema AX = B de 4 × 4 con la matriz de Vandermonde
+Se busca construir un polinomio cúbico de la forma:
 
+$P_3(t)=a_3t^3+a_2t^2+a_1t+a_0$
 
+Se utilizan los nodos $S={0,1,2,3}$, cuyos valores asociados de caudal son $ 1072,99; 3442,50; 5481,77; 5210,95$
+
+El sistma de $P_3(t)$ se expresa matricialmente 
+
+$
+X=
+\begin{bmatrix}
+-329,975\\
+824,805\\
+1874,68\\
+1072,99
+\end{bmatrix}
+$
 
 ### 2.2 Polinomio en la forma de Lagrange en t = 2,5
 
