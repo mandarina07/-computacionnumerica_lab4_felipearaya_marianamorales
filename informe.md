@@ -232,7 +232,7 @@ La raíz de $P_2'(t)$ es $t=2,38276647$, reemplazando en el polinomio:
 
 $$\begin{aligned}
 P_2(2,382766)&=-1155(2,382766)^2+5504(2,382766)+906,9\\
-&=5650,9958 m3/s
+&=5650,9958\ m^3/s
 \end{aligned}$$
 
 En el instante $t = 2,382766$ días, aproximadamente el **24-06-2023 a las 09:11**, fue el caudal máximo, con $5650,9958\ m^3/s$ de agua.
