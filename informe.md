@@ -250,8 +250,8 @@ Grado 3: Interpolación (intervalo [0, 3]).\
 Grado 2: Interpolación (intervalo [1, 3]).\
 En ambos casos el peak observado se encuentra dentro del intervalo de datos analizados, haciendo el cálculo una interpolación.
 
-Estos resultados pueden observarse claramente en el gráfico [comparacion_peaks.png](results\p2\comparacion_peaks.png):
-![comparacion_peaks.png](results\p2\comparacion_peaks.png)
+Estos resultados pueden observarse claramente en el gráfico [comparacion_peaks.png](results/p2/comparacion_peaks.png):
+![comparacion_peaks.png](results/p2/comparacion_peaks.png)
 
 
 ## Pregunta 3 — Tasas de variación (Diferenciación numérica)
@@ -323,7 +323,7 @@ Repitiendo el procedimiento con el resto de tiempos obtenemos:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Derivada Q′(t) [(m³/s)/día] | 2204,39 | 884,225 | -975,47 | -1398,245 | -775,15 | -377,9350 | -261,36 |
 
-![variacion_caudal.png](results\p3\variacion_caudal.png)
+![variacion_caudal.png](results/p3/variacion_caudal.png)
 
 Dentro del intervalo analizado, se observa una mayor subida el **23-06-2023  con 2204,39 (m³/s)/dia**. Mientras que la mayor bajada ocurre el **26-06-2023 con -1398.245 (m³/s)/dia**
 
