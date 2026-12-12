@@ -81,11 +81,11 @@ Se busca construir un polinomio cúbico de la forma:
 
 $P_3(t)=a_3t^3+a_2t^2+a_1t+a_0$
 
-Se utilizan los nodos $S={0,1,2,3}$, cuyos valores asociados de caudal son $1072,99; 3442,50; 5481,77; 5210,95$
+Se utilizan los nodos $S={0,1,2,3}$, cuyos valores asociados de caudal son $ 1072,99; 3442,50; 5481,77; 5210,95$
 
 El sistma de $P_3(t)$ se expresa matricialmente 
 
-$
+```math
 X=
 \begin{bmatrix}
 -329,975\\
@@ -93,7 +93,7 @@ X=
 1874,68\\
 1072,99
 \end{bmatrix}
-$
+```
 
 ### 2.2 Polinomio en la forma de Lagrange en t = 2,5
 
