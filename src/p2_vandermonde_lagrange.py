@@ -238,8 +238,8 @@ if __name__ == "__main__":
 
     pol_lagrange = lagrange(x, y)
 
-    print("\nPOLINOMIO DE LAGRANGE")
-    print(pol_lagrange)
+    print("\nPOLINOMIO DE LAGRANGE:")
+    print(np.array2string(pol_lagrange.c, precision=10))
 
     verificar_lagrange(coef3, pol_lagrange, 2.5)
 
