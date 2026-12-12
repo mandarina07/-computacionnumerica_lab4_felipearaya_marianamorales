@@ -81,9 +81,39 @@ Se busca construir un polinomio cúbico de la forma:
 
 $P_3(t)=a_3t^3+a_2t^2+a_1t+a_0$
 
-Se utilizan los nodos $S={0,1,2,3}$, cuyos valores asociados de caudal son $ 1072,99; 3442,50; 5481,77; 5210,95$
+Se utilizan los nodos $S={0,1,2,3}$, cuyos valores asociados de caudal son $ 1072,99; 3442,50; 5481,77; 5210,95$. Resultando en sistma:
 
-El sistma de $P_3(t)$ se expresa matricialmente 
+```math
+\begin{aligned}
+a_0 &= 1072,99\\
+a_3+a_2+a_1+a_0 &= 3442,50\\
+8a_3+4a_2+2a_1+a_0 &= 5481,77\\
+27a_3+9a_2+3a_1+a_0 &= 5210,95
+\end{aligned}
+```
+Expresado matricialmente en la forma $AX =B$:
+```math
+\begin{bmatrix}
+0 & 0 & 0 & 1\\
+1 & 1 & 1 & 1\\
+8 & 4 & 2 & 1\\
+27 & 9 & 3 & 1\\
+\end{bmatrix}
+\begin{bmatrix}
+a_3\\
+a_2\\
+a_1\\
+a_0
+\end{bmatrix}
+=
+\begin{bmatrix}
+1072,99\\
+3442,50\\
+5481,77\\
+5210,95
+\end{bmatrix}
+```
+Al resolverse, se obtienen los siguientes coeficientes del polinomio:
 
 ```math
 X=
@@ -95,16 +125,128 @@ X=
 \end{bmatrix}
 ```
 
-### 2.2 Polinomio en la forma de Lagrange en t = 2,5
+Resultando en:
 
+$P_3(t)=-329,975t^3+824,805 t^2+1874,68t+1072.99$
 
+### 2.2 Polinomio en la forma de Lagrange y verificación en t = 2,5
+
+Se utilizan los mismos nodos y caudal. El polinomio interpolante se construye mediante:
+```math
+P_3(t)=\sum_{i=0}^{3}Q(t_i)L_i(t)
+```
+Con
+```math
+L_i(t)=\prod_{\substack{j=0\\j\neq i}}^{3}
+\frac{t-t_j}{t_i-t_j}
+```
+
+Así, se obtuvieron los polinomios:
+$$
+\begin{aligned}
+L_0(t)&=-0,1667t^3+t^2-1,8333t+1\\
+L_1(t)&=0,5t^3-2,5t^2+3t\\
+L_2(t)&=-0,5t^3+2t^2-1,5t\\
+L_3(t)&=0,1667t^3-0,5t^2+0,3333t\\
+\end{aligned}
+$$
+
+Y se obtiene el polinomio Lagrange:
+$$
+\begin{aligned}
+P_3(t)&= 1072,99(-0,1667t^3+t^2-1,8333t+1) \\
+&+3442,50(0,5t^3-2,5t^2+3t) \\
+&+5481,77(-0,5t^3+2t^2-1,5t) \\
+&+5210,95(0,1667t^3-0,5t^2+0,3333t) \\
+P_3(t)&=-329,975t^3+824,805 t^2+1874,68t+1072,99
+\end{aligned}
+$$
+
+Tanto Vandermonde como Lagrange resultan en el mismo polinomio. Evaluando en $t = 2,5$ se obtiene
+
+$$
+P_3(2,5)=-329,975(2,5)^3+824,805(2,5)^2+1874,68(2,5)+1072.99\\
+P_3(2,5)=5758,861875\ m^3/s
+$$
+
+Con ambos métodos dando el mismo polinomio (con posible error de redondeo), se obtiene un caudal de $5758,861875\ m^3/s$ en el instante $t = 2,5$.
 
 ### 2.3 Derivar P₃(t)
+Con la función integrada de ```numpy```, ```np.polyder()```, se derivó el polinomio del inciso 2, obteniendo así:
 
+$P_3'(t)=-989,9x^2+ 1650 x + 1875$
 
+Con $P'(t)=0$ Se obtienen las raíces $t_0=2,44191979$ y $t_1=-0,77552082$. Tomamos $t_0$ como raíz, ya que es un valor que se encuentra dentro del intervalo de los nodos analizados, además, la otra raíz es un mínimo local en lugar de máximo, y se está buscando el peal del caudal. Resulta en:
+
+$$\begin{aligned}
+P_3(2,44192)&=-329,975(2,44192)^3+824,805(2,44192)^2+1874,68(2,44192)+1072,99\\&=5764,2986\ m^3/s
+\end{aligned}$$
+
+En el instante $t = 2,441920$ días, aproximadamente el **24-06-2023 a las 10:36**, fue el caudal máximo, con $5764,2986\ m^3/s$ de agua.
 
 ### 2.4 Comparacion de peaks con polinimio grado 2
 
+Similarmentee, ahora se busca construir un polinomio cúbico de la forma:
+
+$P_3(t)=a_2t^2+a_1t+a_0$
+
+Se utilizan los nodos $S={1,2,3}$, con caudales $3442,50; 5481,77; 5210,95$. Expresado matricialmente en la forma $AX =B$:
+```math
+\begin{bmatrix}
+1 & 1 & 1\\
+4 & 2 & 1\\
+9 & 3 & 1\\
+\end{bmatrix}
+\begin{bmatrix}
+a_2\\
+a_1\\
+a_0
+\end{bmatrix}
+=
+\begin{bmatrix}
+3442,50\\
+5481,77\\
+5210,95
+\end{bmatrix}
+```
+Al resolverse:
+
+```math
+X=
+\begin{bmatrix}
+-1155,045\\
+5504,405\\
+-906,86
+\end{bmatrix}
+```
+
+Resultando en:
+
+$P_2(t)=-1155t^2+5504t+906,9$
+
+Su derivada:
+
+$P_2'(t)=-2310t+5504$
+
+La raíz de $P_2'(t)$ es $t=2,38276647$, reemplazando en el polinomio:
+
+$$\begin{aligned}
+P_2(2,382766)&=-1155(2,382766)^2+5504(2,382766)+906,9\\
+&=5650,9958 m3/s
+\end{aligned}$$
+
+En el instante $t = 2,382766$ días, aproximadamente el **24-06-2023 a las 09:11**, fue el caudal máximo, con $5650,9958\ m^3/s$ de agua.
+
+**COMPARACIÓN DE PEAKS**\
+Peak grado 3: $5764,2986\ m^3/s$\
+Peak grado 2: $5650,9958\ m^3/s$\
+Diferencia de caudal: $113,3027\ m^3/s$\
+Diferencia de tiempo: $1,42\ horas$
+
+**TIPO DE CÁLCULO**\
+Grado 3: Interpolación (intervalo [0, 3]).\
+Grado 2: Interpolación (intervalo [1, 3]).\
+En ambos casos el peak observado se encuentra dentro del intervalo de datos analizados, haciendo el cálculo una interpolación.
 
 
 ## Pregunta 3 — Tasas de variación (Diferenciación numérica)
